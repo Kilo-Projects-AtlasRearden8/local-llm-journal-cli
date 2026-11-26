@@ -32,8 +32,6 @@ def cmd_add(args: argparse.Namespace, config: dict) -> int:
     if content is None:
         if args.file:
             content = Path(args.file).read_text(encoding="utf-8")
-        elif args.stdin:
-            content = sys.stdin.read()
         else:
             content = sys.stdin.read()
     entry = store.create(title=args.title or "Untitled", content=content, tags=args.tags)
